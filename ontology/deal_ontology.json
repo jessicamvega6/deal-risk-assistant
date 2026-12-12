@@ -1,0 +1,37 @@
+{
+  "entities": {
+    "Account": {"sf_object": "Account", "description": "A customer company"},
+    "Contact": {"sf_object": "Contact", "description": "A person at a customer company"},
+    "Opportunity": {"sf_object": "Opportunity", "description": "A deal in the pipeline"},
+    "Activity": {"sf_object": "Task", "description": "A logged call or meeting about a deal"}
+  },
+  "relationships": [
+    {"from": "Contact", "rel": "worksAt", "to": "Account"},
+    {"from": "Opportunity", "rel": "belongsTo", "to": "Account"},
+    {"from": "Contact", "rel": "hasRoleOn", "to": "Opportunity", "attributes": ["Role", "IsPrimary"]},
+    {"from": "Activity", "rel": "about", "to": "Opportunity"},
+    {"from": "Activity", "rel": "involves", "to": "Contact"}
+  ],
+  "risk_signals": {
+    "CommercialRisk": {
+      "BudgetConcern": "Budget is frozen, cut, unapproved or pushed to a later period",
+      "PricingPushback": "The customer asks for a discount or compares vendors on price",
+      "CompetitorDiscount": "A named or unnamed competitor offered a lower price"
+    },
+    "StakeholderRisk": {
+      "NoEconomicBuyer": "No contact on the deal has the Economic Buyer role",
+      "ChampionLeft": "Our main internal supporter is leaving or has gone quiet",
+      "SingleThreaded": "Only one contact has a role on the deal"
+    },
+    "TimelineRisk": {
+      "CloseDateSlipped": "The expected close date has moved later",
+      "NoRecentActivity": "No logged activity in the last 21 days"
+    },
+    "PositiveSignal": {
+      "LegalReviewStarted": "Contract or legal review has begun",
+      "ExecSponsorEngaged": "An executive actively sponsors or approves the deal",
+      "MultiThreaded": "Two or more contacts have roles on the deal"
+    }
+  },
+  "computed_signals": ["NoEconomicBuyer", "SingleThreaded", "MultiThreaded", "NoRecentActivity"]
+}

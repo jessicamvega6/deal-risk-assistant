@@ -2,6 +2,7 @@
 .env
 .venv/
 venv/
+evals/results/
 
 # Python
 __pycache__/
