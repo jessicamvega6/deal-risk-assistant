@@ -75,6 +75,10 @@ Rules:
 - risk_score: 0 = almost certain to close, 100 = almost certain to be lost.
 - summary: 2 to 4 sentences naming the main risk and the strongest positive, if any.
 - next_step: one concrete action a sales rep can take this week, under 200 characters.
+- as_of_date in <computed_facts> is today's date. Compare dates in the notes against it.
+- If a note says someone is leaving the Company and that date has passed, treat them as unlikely to answer.
+- next_step must name someone the rep can actually reach: another contact on the
+  deal, an executive at the account, or the person's named replacement.
 
 Scoring guide:
 - Stakeholder risks (NoEconomicBuyer, ChampionLeft) weigh the most.

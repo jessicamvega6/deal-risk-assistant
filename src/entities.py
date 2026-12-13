@@ -53,11 +53,25 @@ def computed_facts(opp, data, today=None):
     dates = [date.fromisoformat(t["ActivityDate"]) for t in activities if t["ActivityDate"]]
     days_since = (as_of - max(dates)).days if dates else None
 
+
     facts = {
         "contacts_with_roles": len(roles),
         "has_economic_buyer": any(r["Role"] == "Economic Buyer" for r in roles),
         "days_since_last_activity": days_since,
+        "as_of_date":as_of.isoformat()
     }
+
+    # Days since we last logged a call with each contact on this deal
+    last_call = {}
+    for t in activities:
+        who = (t.get("Who") or {}).get("Name")
+        if who and t["ActivityDate"]:
+            act_date = date.fromisoformat(t["ActivityDate"])
+            last_call[who] = max(last_call.get(who, act_date), act_date)
+
+    facts["days_since_last_call_by_contact"] = {
+        name: (as_of - d).days for name, d in last_call.items()}
+
     signals = []
     if not facts["has_economic_buyer"]:
         signals.append("NoEconomicBuyer")
